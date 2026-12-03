@@ -45,9 +45,10 @@
     const skinish = hue > 45 && hue < 80 && C < 30;
     if (skinish) fam = L > 72 ? 'nude' : L > 55 ? 'beige' : L > 38 ? 'tan' : 'cocoa';
     else if (hue < 12 || hue >= 350) fam = C > 45 ? 'red' : 'rose';
-    else if (hue < 28) fam = L > 62 ? 'coral' : C > 45 ? 'red' : 'brick';
-    else if (hue < 45) fam = L > 65 ? 'peach' : L > 45 ? 'terracotta' : 'brown';
-    else if (hue < 75) fam = L > 70 ? 'peach' : 'caramel';
+    else if (hue < 28) fam = L > 62 ? (C < 32 ? 'pink' : 'coral') : C < 36 ? 'rose' : C > 45 ? 'red' : 'brick';
+    else if (hue < 50 && C < 34) fam = L > 74 ? 'nude' : L > 52 ? 'rose' : L > 36 ? 'mocha' : 'cocoa';
+    else if (hue < 45) fam = C > 50 && L < 60 ? 'red' : L > 58 && C > 40 ? 'coral' : L > 65 ? 'peach' : L > 40 ? 'terracotta' : 'brown';
+    else if (hue < 75) fam = L > 70 ? 'peach' : C > 45 ? 'orange' : 'caramel';
     else if (hue < 100) fam = L < 38 ? 'olive' : C > 40 ? 'gold' : 'sand';
     else if (hue < 140) fam = L > 60 ? 'sage' : 'olive';
     else if (hue < 200) fam = C > 30 ? 'green' : 'sage';

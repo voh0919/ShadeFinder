@@ -76,7 +76,7 @@
         <div class="photobar">
           <p class="hint" id="hint">Hover to preview, click to pick.</p>
           <div class="photoacts">
-            <button type="button" class="ghost sm" id="eyeBtn" hidden>Pick from screen</button>
+            <button type="button" class="ghost sm" id="eyeBtn" hidden>Eyedropper</button>
             <button type="button" class="ghost sm" id="newBtn">New photo</button>
           </div>
         </div>
@@ -86,22 +86,39 @@
         </div>
       </div>
 
-      <aside class="panel" aria-labelledby="pickName">
+      <aside class="panel" aria-labelledby="workTitle">
+        <h1 class="vh" id="workTitle">Your shade matches</h1>
         <div class="picked">
           <div class="bigswipe" id="bigSwipe" aria-hidden="true"></div>
           <div class="pickmeta">
             <h2 id="pickName">Soft rose</h2>
-            <button type="button" class="hex" id="pickHex" aria-label="Copy colour code">#C8857D</button>
-            <span class="copied" id="copied" role="status"></span>
+            <button type="button" class="hex" id="pickHex" aria-label="Copy colour code"><span id="pickHexT">#C8857D</span><span class="copied" id="copied" role="status"></span></button>
+          </div>
+          <div class="codeacts" id="codeActs">
+            <form class="minihex" id="miniHex" autocomplete="off"><label class="vh" for="miniHexIn">Try another colour code</label><input id="miniHexIn" placeholder="Try another code" maxlength="7" spellcheck="false"><button type="submit" class="ghost sm">Match</button></form>
+            <button type="button" class="ghost sm" id="usePhoto">Use a photo</button>
           </div>
         </div>
 
-        <div class="tabs" role="tablist" aria-label="Category" id="tabs"></div>
-
-        <div class="filters">
-          <div class="fgroup" role="group" aria-label="Finish" id="finishes"></div>
-          <div class="fgroup" role="group" aria-label="Price" id="prices"></div>
+        <div class="bar" id="bar">
+          <div class="tabs" role="tablist" aria-label="Category" id="tabs"></div>
+          <div class="tools">
+            <div class="dd" data-dd="finish">
+              <button type="button" class="ddbtn" aria-expanded="false" aria-controls="ddFinish">Finish<span class="ddn"></span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+              <div class="ddmenu" id="ddFinish" hidden></div>
+            </div>
+            <div class="dd" data-dd="price">
+              <button type="button" class="ddbtn" aria-expanded="false" aria-controls="ddPrice">Price<span class="ddn"></span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+              <div class="ddmenu" id="ddPrice" hidden></div>
+            </div>
+            <label class="sort"><span class="vh">Sort</span>
+              <select id="sortSel"><option value="match">Closest match</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+            </label>
+            <button type="button" class="clearf" id="clearAll" hidden>Clear</button>
+          </div>
         </div>
+
+        <div class="best" id="best"></div>
 
         <p class="count" id="count" aria-live="polite"></p>
         <ol class="results" id="results"></ol>
@@ -125,7 +142,7 @@
     </section>
   </main>
 
-  <footer class="foot"><p>ShadeFinder · made by Vivian, Sarah and Mia</p></footer>
+  <footer class="foot"><p>ShadeFinder · made by Vivian, Sarah and Mia</p><nav class="footnav" aria-label="Footer"><a href="#how">How it works</a><a href="#about">About</a></nav></footer>
 
   <div class="bag" id="bag" role="dialog" aria-modal="true" aria-labelledby="bagTitle" hidden>
     <div class="bagscrim" data-close></div>
