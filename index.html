@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShadeFinder · Find any colour in makeup</title>
+  <meta name="description" content="Upload a photo of anything, tap the colour you love, and see real lipsticks, blushes, shadows and polishes in that shade.">
+  <link rel="preload" href="assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <clipPath id="swipe" clipPathUnits="objectBoundingBox">
+        <path d="M.04,.58 C.06,.3 .2,.14 .42,.12 C.62,.1 .8,.06 .93,.18 C1.01,.26 .99,.5 .95,.66 C.9,.86 .72,.9 .5,.9 C.32,.9 .14,.98 .06,.86 C.02,.8 .03,.68 .04,.58Z"/>
+      </clipPath>
+    </defs>
+  </svg>
+
+  <header class="top">
+    <a href="./" class="mark" aria-label="ShadeFinder, start over">ShadeFinder</a>
+    <nav class="toplinks" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#about">About</a>
+      <button type="button" class="bagbtn" id="bagBtn" aria-haspopup="dialog">Shade bag <span id="bagCount">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Start: no photo yet -->
+    <section class="start" id="start">
+      <div class="pitch">
+        <h1>See a colour you love? Wear it.</h1>
+        <p class="lede">Add a photo of anything, a flower, a sunset, your matcha. Tap the exact colour and we'll show you real lipsticks, blushes, shadows and polishes in that shade.</p>
+        <form class="hexform" id="hexForm" autocomplete="off">
+          <label for="hexIn">Already have a colour code?</label>
+          <div class="hexrow">
+            <span class="hexdot" id="hexDot" aria-hidden="true"></span>
+            <input id="hexIn" name="hex" inputmode="text" placeholder="#C8857D" maxlength="7" spellcheck="false" aria-describedby="hexErr">
+            <button type="submit" class="ghost">Match colour</button>
+          </div>
+          <p class="err" id="hexErr" role="alert"></p>
+        </form>
+      </div>
+
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add a photo: drop, paste or choose a file">
+        <input type="file" id="fileIn" accept="image/*" hidden>
+        <div class="dropin">
+          <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M24 31V13m0 0-7 7m7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 29v6a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3v-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <p class="dropt">Drop a photo here</p>
+          <p class="drops">or <span class="u">choose one</span> · you can also paste</p>
+        </div>
+        <p class="private">Your photo stays on your device.</p>
+      </div>
+
+      <div class="samples">
+        <p>Or try one of these</p>
+        <div class="sampgrid">
+          <button type="button" data-src="assets/img/samples/blossom.jpg"><img src="assets/img/samples/blossom.jpg" alt="Pink blossoms against a blue sky" loading="lazy"></button>
+          <button type="button" data-src="assets/img/samples/golden-hour.jpg"><img src="assets/img/samples/golden-hour.jpg" alt="Dappled golden light on a path" loading="lazy"></button>
+          <button type="button" data-src="assets/img/samples/sunset.jpg"><img src="assets/img/samples/sunset.jpg" alt="The sun setting over dark hills" loading="lazy"></button>
+          <button type="button" data-src="assets/img/samples/matcha.jpg"><img src="assets/img/samples/matcha.jpg" alt="Matcha being whisked in a bowl" loading="lazy"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workspace: photo + matches -->
+    <section class="work" id="work" hidden>
+      <div class="photo">
+        <div class="frame" id="frame">
+          <canvas id="cv" tabindex="0" aria-label="Your photo. Move over it to preview a colour, click or press Enter to pick it. Arrow keys move the picker."></canvas>
+          <div class="loupe" id="loupe" aria-hidden="true"><canvas id="lc" width="132" height="132"></canvas></div>
+          <span class="pin" id="pin" aria-hidden="true"></span>
+        </div>
+        <div class="photobar">
+          <p class="hint" id="hint">Hover to preview, click to pick.</p>
+          <div class="photoacts">
+            <button type="button" class="ghost sm" id="eyeBtn" hidden>Pick from screen</button>
+            <button type="button" class="ghost sm" id="newBtn">New photo</button>
+          </div>
+        </div>
+        <div class="palette">
+          <p>Colours in this photo</p>
+          <div class="chips" id="chips" role="list"></div>
+        </div>
+      </div>
+
+      <aside class="panel" aria-labelledby="pickName">
+        <div class="picked">
+          <div class="bigswipe" id="bigSwipe" aria-hidden="true"></div>
+          <div class="pickmeta">
+            <h2 id="pickName">Soft rose</h2>
+            <button type="button" class="hex" id="pickHex" aria-label="Copy colour code">#C8857D</button>
+            <span class="copied" id="copied" role="status"></span>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Category" id="tabs"></div>
+
+        <div class="filters">
+          <div class="fgroup" role="group" aria-label="Finish" id="finishes"></div>
+          <div class="fgroup" role="group" aria-label="Price" id="prices"></div>
+        </div>
+
+        <p class="count" id="count" aria-live="polite"></p>
+        <ol class="results" id="results"></ol>
+        <button type="button" class="ghost wide" id="moreBtn" hidden>Show more shades</button>
+        <p class="note">Swatches are close approximations. Colours shift with lighting and screens, so swatch in person when you can.</p>
+      </aside>
+    </section>
+
+    <section class="how" id="how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><span>1</span><h3>Add a photo</h3><p>Anything with a colour you love. It never leaves your phone or laptop.</p></li>
+        <li><span>2</span><h3>Tap the colour</h3><p>The magnifier shows the exact spot. We also pull out the main colours for you.</p></li>
+        <li><span>3</span><h3>Find your shade</h3><p>We compare it the way eyes see colour and rank more than 450 shades from 53 brands.</p></li>
+      </ol>
+    </section>
+
+    <section class="about" id="about">
+      <h2>About</h2>
+      <p>We're Vivian, Sarah and Mia, and we're always on the hunt for the next great beauty product. People on TikTok post a photo of an everyday object and ask for a lipstick in that exact shade. ShadeFinder answers that in seconds, for anyone.</p>
+    </section>
+  </main>
+
+  <footer class="foot"><p>ShadeFinder · made by Vivian, Sarah and Mia</p></footer>
+
+  <div class="bag" id="bag" role="dialog" aria-modal="true" aria-labelledby="bagTitle" hidden>
+    <div class="bagscrim" data-close></div>
+    <div class="bagpanel">
+      <div class="baghead"><h2 id="bagTitle">Shade bag</h2><button type="button" class="ghost sm" data-close>Close</button></div>
+      <ol class="results" id="bagList"></ol>
+      <p class="bagempty" id="bagEmpty">Nothing saved yet. Tap the heart on any shade to keep it here.</p>
+    </div>
+  </div>
+
+  <script src="assets/js/color.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
